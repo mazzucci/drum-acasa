@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Drum acasă</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="DN1A, de la Ploiești la Mănăstirea Cheia, în browser.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Drumul de la Ploiești la Cheia"></canvas>
+<div id="hud" hidden>
+  <div id="where"><b id="place"></b><span id="left"></span></div>
+  <canvas id="map" width="120" height="420"></canvas>
+  <div id="dash"><b id="speed">0</b><span>km/h</span><i id="gear">1</i></div>
+  <div id="time"></div>
+  <div id="toast" role="status"></div>
+</div>
+<div id="pads" hidden><div id="wheel" aria-label="Volan"><i></i></div><button id="brake" aria-label="Frână">▼</button><button id="gas" aria-label="Accelerație">▲</button></div>
+<nav id="tools" hidden><button id="cam" data-t="cam"></button><button id="back" data-t="reset"></button><button id="menu" data-t="menu"></button></nav>
+<main id="start">
+  <div>
+    <h1>Drum acasă</h1>
+    <p data-t="lead"></p>
+    <div id="from"></div>
+    <button id="go" disabled data-t="loading"></button>
+    <p class="keys" data-t="keys"></p>
+    <p class="credits" data-t="credits"></p>
+    <button id="lang" class="plain"></button>
+  </div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
