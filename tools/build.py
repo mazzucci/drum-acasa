@@ -201,6 +201,14 @@ for e in E['buildings'].values():
     q = np.array(p.minimum_rotated_rectangle.exterior.coords)[:4]
     a, b = q[1] - q[0], q[2] - q[1]
     if np.hypot(*a) < np.hypot(*b): a, b = b, a
+    size = np.array([np.hypot(*a), np.hypot(*b)]); ang = math.atan2(a[1], a[0])
+    if p.area < .72 * size[0] * size[1]: size[1] = max(p.area / size[0], 5)     # an L or a yard: its box would be far too big
+    for _ in range(14):                 # and no building may reach the road
+        u, v = np.meshgrid(np.linspace(-.5, .5, 25) * (size[0] + 1.2), np.linspace(-.5, .5, 25) * (size[1] + 1.2))
+        r, k = kd.query(np.c_[(c.x + u * math.cos(ang) - v * math.sin(ang)).ravel(), (c.y + u * math.sin(ang) + v * math.cos(ang)).ravel()])
+        if (r - width[k] / 2).min() > 1.6: break
+        size *= .88
+    else: continue
     h = None
     if len(hd):
         dist = np.hypot((hd[:, 0] - d) / 1.6, hd[:, 1] - o) + 1e3 * (np.sign(hd[:, 1]) != np.sign(o))
@@ -211,7 +219,7 @@ for e in E['buildings'].values():
     if kind == 'church' or t.get('amenity') == 'place_of_worship': r['k'] = 'church'
     if kind == 'apartments': r['k'] = 'apartment_block'
     foot.append(p)
-    bl.append([round(c.x, 1), round(c.y, 1), round(float(np.hypot(*a)), 1), round(float(np.hypot(*b)), 1), round(math.atan2(a[1], a[0]), 3), round(d), round(o), r['k'], r['w'], r['r'], r['s'], t.get('name', '')])
+    bl.append([round(c.x, 1), round(c.y, 1), round(float(size[0]), 1), round(float(size[1]), 1), round(ang, 3), round(d), round(o), r['k'], r['w'], r['r'], r['s'], t.get('name', '')])
 print('buildings', len(bl), 'with photo facts', sum(b[8] != '' for b in bl))
 WIDE = dict(primary=7, secondary=6.5, tertiary=5.5, unclassified=4.5, residential=4.2, living_street=3.8, service=3.4, track=2.6)
 sr = []
